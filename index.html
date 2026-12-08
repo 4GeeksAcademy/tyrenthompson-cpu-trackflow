@@ -1,6 +1,6 @@
 <form
   id="applicationForm"
-  class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl p-8 md:p-10 space-y-8"
+  class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl p-4 sm:p-8 md:p-10 space-y-8"
   novalidate
 >
 
@@ -24,6 +24,7 @@
           type="text"
           id="firstName"
           name="firstName"
+          autocomplete="given-name"
           required
           aria-describedby="firstName-error"
           placeholder="John"
@@ -49,6 +50,7 @@
           type="text"
           id="lastName"
           name="lastName"
+          autocomplete="family-name"
           required
           aria-describedby="lastName-error"
           placeholder="Doe"
@@ -84,6 +86,8 @@
           type="email"
           id="email"
           name="email"
+          autocomplete="email"
+          inputmode="email"
           required
           aria-describedby="email-error"
           placeholder="john@example.com"
@@ -109,6 +113,8 @@
           type="tel"
           id="phone"
           name="phone"
+          autocomplete="tel"
+          inputmode="tel"
           required
           aria-describedby="phone-error"
           placeholder="(555) 555-5555"

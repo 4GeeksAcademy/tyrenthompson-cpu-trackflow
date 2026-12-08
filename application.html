@@ -4,16 +4,207 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Contact TrackFlow for logistics solutions and business inquiries">
+  <meta name="theme-color" content="#2563eb">
   <title>Contact TrackFlow - Logistics Solutions</title>
 
-  <script src="https://cdn.tailwindcss.com"></script>
   <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       * {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
+    }
+
+    html, body {
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom right, #f1f5f9, #dbeafe);
+      min-height: 100vh;
+      display: flex;
+      padding: 1rem;
+      font-size: 16px;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        padding: 1.5rem;
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 48rem;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: linear-gradient(to right, #2563eb, #1d4ed8);
+      padding: 1rem;
+      text-align: center;
+      color: white;
+    }
+
+    @media (min-width: 640px) {
+      .card-header {
+        padding: 2rem;
+      }
+    }
+
+    .card-header h1 {
+      font-size: 1.875rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .card-header h1 {
+        font-size: 2.25rem;
+      }
+    }
+
+    .card-header p {
+      color: #dbeafe;
+      margin-top: 0.5rem;
+      font-size: 0.875rem;
+    }
+
+    @media (min-width: 640px) {
+      .card-header p {
+        font-size: 1rem;
+      }
+    }
+
+    form {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      form {
+        padding: 1.5rem;
+        gap: 2rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+      form {
+        padding: 2rem;
+      }
+    }
+
+    fieldset {
+      border: 0;
+    }
+
+    legend {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    @media (min-width: 640px) {
+      legend {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .field {
+        gap: 0.75rem;
+      }
+    }
+
+    label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #374151;
+      display: block;
+    }
+
+    @media (min-width: 640px) {
+      label {
+        font-size: 0.875rem;
+      }
+    }
+
+    .required {
+      color: #dc2626;
+    }
+
+    input,
+    textarea {
+      padding: 0.75rem;
+      background-color: #f9fafb;
+      border: 2px solid #d1d5db;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+    }
+
+    @media (min-width: 640px) {
+      input,
+      textarea {
+        padding: 0.75rem 1rem;
+        font-size: 0.875rem;
+      }
+    }
+
+    @media (pointer: coarse) {
+      input,
+      textarea {
+        font-size: 1rem;
+      }
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+      ring: 2px;
+      ring-color: #3b82f6;
+      background-color: white;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
     }
 
     input:focus-visible,
@@ -23,126 +214,217 @@
       outline-offset: 2px;
     }
 
-    @media (max-width: 640px) {
-      body {
-        font-size: 16px;
+    input.error,
+    textarea.error {
+      border-color: #ef4444;
+      background-color: #fef2f2;
+    }
+
+    input.success,
+    textarea.success {
+      border-color: #10b981;
+      background-color: #f0fdf4;
+    }
+
+    .error-message {
+      font-size: 0.75rem;
+      color: #dc2626;
+      display: none;
+      margin-top: 0.25rem;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    @media (min-width: 640px) {
+      textarea {
+        min-height: 120px;
+      }
+    }
+
+    .success-message {
+      background-color: #f0fdf4;
+      border: 2px solid #86efac;
+      color: #166534;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      display: none;
+    }
+
+    .success-message.show {
+      display: block;
+    }
+
+    @media (min-width: 640px) {
+      .success-message {
+        padding: 1.5rem;
+      }
+    }
+
+    .success-message strong {
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .button-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .button-group {
+        flex-direction: row;
+        gap: 1rem;
+        margin-top: 0;
+      }
+    }
+
+    button {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border: none;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      font-size: 1rem;
+      min-height: 3rem;
+    }
+
+    @media (min-width: 640px) {
+      button {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.875rem;
+        min-height: 2.5rem;
+      }
+    }
+
+    .btn-submit {
+      background-color: #2563eb;
+      color: white;
+    }
+
+    .btn-submit:hover {
+      background-color: #1d4ed8;
+    }
+
+    .btn-submit:active {
+      background-color: #1e40af;
+    }
+
+    .btn-reset {
+      background-color: #e5e7eb;
+      color: #1f2937;
+    }
+
+    .btn-reset:hover {
+      background-color: #d1d5db;
+    }
+
+    .btn-reset:active {
+      background-color: #9ca3af;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: #2563eb;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 0 0 0.5rem 0;
+      z-index: 50;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+      left: 1rem;
+    }
+
+    .space-y-4 {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .space-y-4 {
+        gap: 1.5rem;
       }
     }
   </style>
 </head>
 
-<body class="bg-gradient-to-br from-slate-100 to-blue-100 min-h-screen flex items-center justify-center p-4 sm:p-6">
-  <a href="#main-form" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:bg-blue-600 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:z-50">
-    Skip to form
-  </a>
+<body>
+  <a href="#applicationForm" class="skip-link">Skip to form</a>
 
-  <div class="w-full max-w-3xl mx-auto">
-
-    <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
-
-      <!-- Header -->
-      <div class="bg-gradient-to-r from-blue-600 to-blue-700 p-4 sm:p-8 text-center">
-        <h1 class="text-3xl sm:text-4xl font-bold text-white leading-tight">
-          Contact TrackFlow
-        </h1>
-
-        <p class="text-blue-100 mt-2 text-sm sm:text-base">
-          Request information about our logistics solutions
-        </p>
+  <div class="container">
+    <div class="card">
+      <div class="card-header">
+        <h1>Contact TrackFlow</h1>
+        <p>Request information about our logistics solutions</p>
       </div>
 
-      <!-- Form -->
-      <form
-        id="applicationForm"
-        id="main-form"
-        class="p-4 sm:p-6 md:p-8 space-y-6 sm:space-y-8"
-        novalidate
-        aria-label="TrackFlow contact form"
-      >
+      <form id="applicationForm" novalidate aria-label="TrackFlow contact form">
+        <fieldset>
+          <legend>Contact Information</legend>
 
-        <fieldset class="border-0">
-          <legend class="text-xl sm:text-2xl font-bold text-gray-800 mb-4 sm:mb-6">
-            Contact Information
-          </legend>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-
-            <!-- First Name -->
-            <div class="flex flex-col">
-              <label
-                for="firstName"
-                class="block text-sm font-semibold text-gray-700 mb-2"
-              >
+          <div class="grid">
+            <div class="field">
+              <label for="firstName">
                 First Name
-                <span class="text-red-600" aria-label="required">*</span>
+                <span class="required" aria-label="required">*</span>
               </label>
-
               <input
                 type="text"
                 id="firstName"
                 name="firstName"
+                autocomplete="given-name"
                 required
                 aria-required="true"
                 aria-describedby="firstName-error"
                 placeholder="John"
-                class="w-full px-3 sm:px-4 py-2 sm:py-3 bg-gray-50 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition duration-200 text-base sm:text-sm"
               >
-
-              <p
-                id="firstName-error"
-                class="hidden text-red-600 text-xs sm:text-sm mt-2"
-                role="alert"
-              ></p>
+              <p id="firstName-error" class="error-message" role="alert"></p>
             </div>
 
-            <!-- Last Name -->
-            <div class="flex flex-col">
-              <label
-                for="lastName"
-                class="block text-sm font-semibold text-gray-700 mb-2"
-              >
+            <div class="field">
+              <label for="lastName">
                 Last Name
-                <span class="text-red-600" aria-label="required">*</span>
+                <span class="required" aria-label="required">*</span>
               </label>
-
               <input
                 type="text"
                 id="lastName"
                 name="lastName"
+                autocomplete="family-name"
                 required
                 aria-required="true"
                 aria-describedby="lastName-error"
                 placeholder="Doe"
-                class="w-full px-3 sm:px-4 py-2 sm:py-3 bg-gray-50 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition duration-200 text-base sm:text-sm"
               >
-
-              <p
-                id="lastName-error"
-                class="hidden text-red-600 text-xs sm:text-sm mt-2"
-                role="alert"
-              ></p>
+              <p id="lastName-error" class="error-message" role="alert"></p>
             </div>
-
           </div>
         </fieldset>
 
-        <fieldset class="border-0">
-          <legend class="text-xl sm:text-2xl font-bold text-gray-800 mb-4 sm:mb-6">
-            Contact Details
-          </legend>
+        <fieldset>
+          <legend>Contact Details</legend>
 
-          <div class="space-y-4 sm:space-y-6">
-
-            <!-- Email -->
-            <div class="flex flex-col">
-              <label
-                for="email"
-                class="block text-sm font-semibold text-gray-700 mb-2"
-              >
+          <div class="space-y-4">
+            <div class="field">
+              <label for="email">
                 Email Address
-                <span class="text-red-600" aria-label="required">*</span>
+                <span class="required" aria-label="required">*</span>
               </label>
-
               <input
                 type="email"
                 id="email"
@@ -152,26 +434,16 @@
                 aria-describedby="email-error"
                 placeholder="john@example.com"
                 autocomplete="email"
-                class="w-full px-3 sm:px-4 py-2 sm:py-3 bg-gray-50 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition duration-200 text-base sm:text-sm"
+                inputmode="email"
               >
-
-              <p
-                id="email-error"
-                class="hidden text-red-600 text-xs sm:text-sm mt-2"
-                role="alert"
-              ></p>
+              <p id="email-error" class="error-message" role="alert"></p>
             </div>
 
-            <!-- Phone -->
-            <div class="flex flex-col">
-              <label
-                for="phone"
-                class="block text-sm font-semibold text-gray-700 mb-2"
-              >
+            <div class="field">
+              <label for="phone">
                 Phone Number
-                <span class="text-red-600" aria-label="required">*</span>
+                <span class="required" aria-label="required">*</span>
               </label>
-
               <input
                 type="tel"
                 id="phone"
@@ -182,229 +454,116 @@
                 placeholder="(555) 555-5555"
                 autocomplete="tel"
                 inputmode="tel"
-                class="w-full px-3 sm:px-4 py-2 sm:py-3 bg-gray-50 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition duration-200 text-base sm:text-sm"
               >
-
-              <p
-                id="phone-error"
-                class="hidden text-red-600 text-xs sm:text-sm mt-2"
-                role="alert"
-              ></p>
+              <p id="phone-error" class="error-message" role="alert"></p>
             </div>
 
-            <!-- Message -->
-            <div class="flex flex-col">
-              <label
-                for="message"
-                class="block text-sm font-semibold text-gray-700 mb-2"
-              >
+            <div class="field">
+              <label for="message">
                 Message
-                <span class="text-red-600" aria-label="required">*</span>
+                <span class="required" aria-label="required">*</span>
               </label>
-
               <textarea
                 id="message"
                 name="message"
-                rows="4"
                 required
                 aria-required="true"
                 aria-describedby="message-error"
                 placeholder="Tell us how TrackFlow can help your business..."
-                class="w-full px-3 sm:px-4 py-2 sm:py-3 bg-gray-50 border-2 border-gray-300 rounded-lg resize-vertical focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition duration-200 text-base sm:text-sm font-sans"
               ></textarea>
-
-              <p
-                id="message-error"
-                class="hidden text-red-600 text-xs sm:text-sm mt-2"
-                role="alert"
-              ></p>
+              <p id="message-error" class="error-message" role="alert"></p>
             </div>
-
           </div>
         </fieldset>
 
-        <!-- Success Message -->
-        <div
-          id="successMessage"
-          class="hidden bg-green-50 border-2 border-green-300 text-green-800 px-4 sm:px-6 py-3 sm:py-4 rounded-lg"
-          role="alert"
-          aria-live="polite"
-        >
+        <div id="successMessage" class="success-message" role="alert" aria-live="polite">
           <strong>Success!</strong> Your message has been submitted successfully.
         </div>
 
-        <!-- Buttons -->
-        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
-
-          <button
-            type="submit"
-            class="flex-1 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold py-3 px-4 sm:px-6 rounded-lg transition duration-200 text-base sm:text-sm min-h-12 sm:min-h-10"
-            aria-label="Submit the contact form"
-          >
+        <div class="button-group">
+          <button type="submit" class="btn-submit" aria-label="Submit the contact form">
             Submit
           </button>
-
-          <button
-            type="reset"
-            class="flex-1 bg-gray-200 hover:bg-gray-300 active:bg-gray-400 text-gray-800 font-semibold py-3 px-4 sm:px-6 rounded-lg transition duration-200 text-base sm:text-sm min-h-12 sm:min-h-10"
-            aria-label="Clear all form fields"
-          >
+          <button type="reset" class="btn-reset" aria-label="Clear all form fields">
             Clear
           </button>
-
         </div>
-
       </form>
-
     </div>
-
   </div>
 
   <script>
     const form = document.getElementById("applicationForm");
+    const successMessage = document.getElementById("successMessage");
+    const fields = ["firstName", "lastName", "email", "phone", "message"];
 
-    function showError(id, message) {
-      const input = document.getElementById(id);
-      const error = document.getElementById(`${id}-error`);
+    const validators = {
+      firstName: (value) => value.trim() ? null : "First name is required.",
+      lastName: (value) => value.trim() ? null : "Last name is required.",
+      email: (value) => {
+        if (!value.trim()) return "Email is required.";
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? null : "Please enter a valid email address.";
+      },
+      phone: (value) => {
+        if (!value.trim()) return "Phone number is required.";
+        return /^[0-9\s()+-]{10,}$/.test(value) ? null : "Please enter a valid phone number.";
+      },
+      message: (value) => value.trim() ? null : "Message is required."
+    };
+
+    function showError(fieldId, message) {
+      const input = document.getElementById(fieldId);
+      const error = document.getElementById(`${fieldId}-error`);
 
       if (message) {
-        input.classList.add(
-          "border-red-500",
-          "bg-red-50"
-        );
-
-        input.classList.remove(
-          "border-green-500",
-          "bg-green-50"
-        );
-
+        input.classList.add("error");
+        input.classList.remove("success");
         error.textContent = message;
-        error.classList.remove("hidden");
+        error.classList.add("show");
         error.setAttribute("aria-live", "assertive");
       } else {
-        input.classList.remove(
-          "border-red-500",
-          "bg-red-50"
-        );
-
-        input.classList.add(
-          "border-green-500",
-          "bg-green-50"
-        );
-
-        error.classList.add("hidden");
+        input.classList.remove("error");
+        input.classList.add("success");
+        error.classList.remove("show");
         error.removeAttribute("aria-live");
       }
     }
 
-    function validateEmail(email) {
-      const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    function validateForm() {
+      let isValid = true;
+      const errors = {};
 
-      if (!email.trim()) {
-        return "Email is required.";
-      }
+      fields.forEach(fieldId => {
+        const value = document.getElementById(fieldId).value;
+        const error = validators[fieldId](value);
+        errors[fieldId] = error;
+        if (error) isValid = false;
+      });
 
-      if (!pattern.test(email)) {
-        return "Please enter a valid email address.";
-      }
-
-      return null;
-    }
-
-    function validatePhone(phone) {
-      const pattern = /^[0-9\s()+-]{10,}$/;
-
-      if (!phone.trim()) {
-        return "Phone number is required.";
-      }
-
-      if (!pattern.test(phone)) {
-        return "Please enter a valid phone number.";
-      }
-
-      return null;
+      Object.entries(errors).forEach(([fieldId, error]) => showError(fieldId, error));
+      return isValid;
     }
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-
-      let valid = true;
-
-      const firstName = document.getElementById("firstName");
-      const lastName = document.getElementById("lastName");
-      const email = document.getElementById("email");
-      const phone = document.getElementById("phone");
-      const message = document.getElementById("message");
-
-      const firstNameError =
-        firstName.value.trim() === ""
-          ? "First name is required."
-          : null;
-
-      const lastNameError =
-        lastName.value.trim() === ""
-          ? "Last name is required."
-          : null;
-
-      const emailError =
-        validateEmail(email.value);
-
-      const phoneError =
-        validatePhone(phone.value);
-
-      const messageError =
-        message.value.trim() === ""
-          ? "Message is required."
-          : null;
-
-      showError("firstName", firstNameError);
-      showError("lastName", lastNameError);
-      showError("email", emailError);
-      showError("phone", phoneError);
-      showError("message", messageError);
-
-      if (
-        firstNameError ||
-        lastNameError ||
-        emailError ||
-        phoneError ||
-        messageError
-      ) {
-        valid = false;
-      }
-
-      if (valid) {
-        document
-          .getElementById("successMessage")
-          .classList.remove("hidden");
-
+      if (validateForm()) {
+        successMessage.classList.add("show");
         form.reset();
+        fields.forEach(fieldId => {
+          document.getElementById(fieldId).classList.remove("success");
+        });
         setTimeout(() => {
-          form.querySelectorAll("input, textarea").forEach(field => {
-            field.classList.remove("border-green-500", "bg-green-50");
-          });
-        }, 2000);
+          successMessage.classList.remove("show");
+        }, 3000);
       }
     });
 
     form.addEventListener("input", (event) => {
       const field = event.target;
-      const errorElement = document.getElementById(`${field.id}-error`);
-      
-      if (errorElement && !errorElement.classList.contains("hidden")) {
-        const errorMessage = errorElement.textContent;
-        
-        if (field.id === "email" && !errorMessage.includes("Email")) {
-          return;
-        }
-        
-        if (field.id === "phone" && !errorMessage.includes("Phone")) {
-          return;
-        }
-        
-        if (field.value.trim() !== "") {
-          errorElement.classList.add("hidden");
-          field.classList.remove("border-red-500", "bg-red-50");
+      if (fields.includes(field.id)) {
+        const error = document.getElementById(`${field.id}-error`);
+        if (error.classList.contains("show") && !validators[field.id](field.value)) {
+          showError(field.id, null);
         }
       }
     });
