@@ -1,0 +1,179 @@
+<form
+  id="applicationForm"
+  class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl p-8 md:p-10 space-y-8"
+  novalidate
+>
+
+  <fieldset>
+    <legend class="text-2xl font-bold text-gray-800 mb-6">
+      Contact Information
+    </legend>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- First Name -->
+      <div>
+        <label
+          for="firstName"
+          class="block text-sm font-medium text-gray-700 mb-2"
+        >
+          First Name
+        </label>
+
+        <input
+          type="text"
+          id="firstName"
+          name="firstName"
+          required
+          aria-describedby="firstName-error"
+          placeholder="John"
+          class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+        >
+
+        <p
+          id="firstName-error"
+          class="hidden mt-2 text-sm text-red-600"
+        ></p>
+      </div>
+
+      <!-- Last Name -->
+      <div>
+        <label
+          for="lastName"
+          class="block text-sm font-medium text-gray-700 mb-2"
+        >
+          Last Name
+        </label>
+
+        <input
+          type="text"
+          id="lastName"
+          name="lastName"
+          required
+          aria-describedby="lastName-error"
+          placeholder="Doe"
+          class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+        >
+
+        <p
+          id="lastName-error"
+          class="hidden mt-2 text-sm text-red-600"
+        ></p>
+      </div>
+
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend class="text-2xl font-bold text-gray-800 mb-6">
+      Contact Details
+    </legend>
+
+    <div class="space-y-6">
+
+      <!-- Email -->
+      <div>
+        <label
+          for="email"
+          class="block text-sm font-medium text-gray-700 mb-2"
+        >
+          Email Address
+        </label>
+
+        <input
+          type="email"
+          id="email"
+          name="email"
+          required
+          aria-describedby="email-error"
+          placeholder="john@example.com"
+          class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+        >
+
+        <p
+          id="email-error"
+          class="hidden mt-2 text-sm text-red-600"
+        ></p>
+      </div>
+
+      <!-- Phone -->
+      <div>
+        <label
+          for="phone"
+          class="block text-sm font-medium text-gray-700 mb-2"
+        >
+          Phone Number
+        </label>
+
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          required
+          aria-describedby="phone-error"
+          placeholder="(555) 555-5555"
+          class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+        >
+
+        <p
+          id="phone-error"
+          class="hidden mt-2 text-sm text-red-600"
+        ></p>
+      </div>
+
+      <!-- Message -->
+      <div>
+        <label
+          for="message"
+          class="block text-sm font-medium text-gray-700 mb-2"
+        >
+          Message
+        </label>
+
+        <textarea
+          id="message"
+          name="message"
+          rows="5"
+          required
+          aria-describedby="message-error"
+          placeholder="Tell us how TrackFlow can help your business..."
+          class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg resize-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+        ></textarea>
+
+        <p
+          id="message-error"
+          class="hidden mt-2 text-sm text-red-600"
+        ></p>
+      </div>
+
+    </div>
+  </fieldset>
+
+  <!-- Success Message -->
+  <div
+    id="successMessage"
+    class="hidden bg-green-100 border border-green-300 text-green-700 px-4 py-3 rounded-lg"
+  >
+    Your message has been submitted successfully.
+  </div>
+
+  <!-- Buttons -->
+  <div class="flex flex-col sm:flex-row gap-4">
+
+    <button
+      type="submit"
+      class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-300"
+    >
+      Submit
+    </button>
+
+    <button
+      type="reset"
+      class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-3 px-6 rounded-lg transition duration-300"
+    >
+      Clear
+    </button>
+
+  </div>
+
+</form>
