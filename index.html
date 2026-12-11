@@ -1,185 +1,338 @@
-<form
-  id="applicationForm"
-  class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl p-4 sm:p-8 md:p-10 space-y-8"
-  novalidate
->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <fieldset>
-    <legend class="text-2xl font-bold text-gray-800 mb-6">
-      Contact Information
-    </legend>
+<title>TrackFlow | Smart Logistics & Warehouse Management</title>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<meta name="description"
+    content="TrackFlow delivers intelligent logistics, warehouse management, carrier optimization, and AI-powered automation across the United States and Spain.">
 
-      <!-- First Name -->
-      <div>
-        <label
-          for="firstName"
-          class="block text-sm font-medium text-gray-700 mb-2"
-        >
-          First Name
-        </label>
+<script src="https://cdn.tailwindcss.com"></script>
 
-        <input
-          type="text"
-          id="firstName"
-          name="firstName"
-          autocomplete="given-name"
-          required
-          aria-describedby="firstName-error"
-          placeholder="John"
-          class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
-        >
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"TrackFlow",
+  "description":"Last-mile delivery and warehouse management company operating in the United States and Spain.",
+  "foundingDate":"2009",
+  "numberOfEmployees":"130",
+  "url":"https://trackflow.com",
+  "address":{
+    "@type":"PostalAddress",
+    "addressCountry":"United States"
+  }
+}
+</script>
 
-        <p
-          id="firstName-error"
-          class="hidden mt-2 text-sm text-red-600"
-        ></p>
-      </div>
+</head>
 
-      <!-- Last Name -->
-      <div>
-        <label
-          for="lastName"
-          class="block text-sm font-medium text-gray-700 mb-2"
-        >
-          Last Name
-        </label>
+<body class="bg-gray-50 text-gray-800">
 
-        <input
-          type="text"
-          id="lastName"
-          name="lastName"
-          autocomplete="family-name"
-          required
-          aria-describedby="lastName-error"
-          placeholder="Doe"
-          class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
-        >
+<!-- HEADER -->
 
-        <p
-          id="lastName-error"
-          class="hidden mt-2 text-sm text-red-600"
-        ></p>
-      </div>
+<header class="bg-white shadow sticky top-0 z-50">
+    <nav class="container mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center"
+        aria-label="Main Navigation">
 
-    </div>
-  </fieldset>
+        <h1 class="text-2xl font-bold text-blue-700">
+            TrackFlow
+        </h1>
 
-  <fieldset>
-    <legend class="text-2xl font-bold text-gray-800 mb-6">
-      Contact Details
-    </legend>
+        <ul class="flex flex-wrap gap-6 mt-4 md:mt-0">
+            <li><a href="#home" class="hover:text-blue-600">Home</a></li>
+            <li><a href="#services" class="hover:text-blue-600">Services</a></li>
+            <li><a href="#about" class="hover:text-blue-600">Why Us</a></li>
+            <li><a href="#contact" class="hover:text-blue-600">Contact</a></li>
+            <li>
+                <a href="application.html"
+                   class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                   Apply
+                </a>
+            </li>
+        </ul>
 
-    <div class="space-y-6">
+    </nav>
+</header>
 
-      <!-- Email -->
-      <div>
-        <label
-          for="email"
-          class="block text-sm font-medium text-gray-700 mb-2"
-        >
-          Email Address
-        </label>
+<main id="home">
 
-        <input
-          type="email"
-          id="email"
-          name="email"
-          autocomplete="email"
-          inputmode="email"
-          required
-          aria-describedby="email-error"
-          placeholder="john@example.com"
-          class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
-        >
+<!-- HERO -->
 
-        <p
-          id="email-error"
-          class="hidden mt-2 text-sm text-red-600"
-        ></p>
-      </div>
+<section class="bg-gradient-to-r from-blue-700 to-indigo-700 text-white">
 
-      <!-- Phone -->
-      <div>
-        <label
-          for="phone"
-          class="block text-sm font-medium text-gray-700 mb-2"
-        >
-          Phone Number
-        </label>
+    <div class="container mx-auto px-6 py-24">
 
-        <input
-          type="tel"
-          id="phone"
-          name="phone"
-          autocomplete="tel"
-          inputmode="tel"
-          required
-          aria-describedby="phone-error"
-          placeholder="(555) 555-5555"
-          class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
-        >
+        <div class="max-w-3xl">
 
-        <p
-          id="phone-error"
-          class="hidden mt-2 text-sm text-red-600"
-        ></p>
-      </div>
+            <h2 class="text-4xl md:text-6xl font-bold mb-6">
+                Modern Logistics Powered by Intelligent Automation
+            </h2>
 
-      <!-- Message -->
-      <div>
-        <label
-          for="message"
-          class="block text-sm font-medium text-gray-700 mb-2"
-        >
-          Message
-        </label>
+            <p class="text-xl mb-8 leading-relaxed">
+                TrackFlow helps e-commerce brands manage inventory,
+                warehouse operations, deliveries, returns,
+                and customer support across the United States and Spain.
+            </p>
 
-        <textarea
-          id="message"
-          name="message"
-          rows="5"
-          required
-          aria-describedby="message-error"
-          placeholder="Tell us how TrackFlow can help your business..."
-          class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg resize-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
-        ></textarea>
+            <div class="flex flex-col sm:flex-row gap-4">
 
-        <p
-          id="message-error"
-          class="hidden mt-2 text-sm text-red-600"
-        ></p>
-      </div>
+                <a href="application.html"
+                    class="bg-white text-blue-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100">
+                    Join TrackFlow Tech
+                </a>
+
+                <a href="#services"
+                    class="border border-white px-6 py-3 rounded-lg hover:bg-white hover:text-blue-700">
+                    Learn More
+                </a>
+
+            </div>
+
+        </div>
 
     </div>
-  </fieldset>
 
-  <!-- Success Message -->
-  <div
-    id="successMessage"
-    class="hidden bg-green-100 border border-green-300 text-green-700 px-4 py-3 rounded-lg"
-  >
-    Your message has been submitted successfully.
-  </div>
+</section>
 
-  <!-- Buttons -->
-  <div class="flex flex-col sm:flex-row gap-4">
+<!-- COMPANY STATS -->
 
-    <button
-      type="submit"
-      class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-300"
-    >
-      Submit
-    </button>
+<section class="py-16 bg-white">
 
-    <button
-      type="reset"
-      class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-3 px-6 rounded-lg transition duration-300"
-    >
-      Clear
-    </button>
+    <div class="container mx-auto px-6">
 
-  </div>
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-8 text-center">
 
-</form>
+            <div>
+                <h3 class="text-4xl font-bold text-blue-700">130+</h3>
+                <p>Employees</p>
+            </div>
+
+            <div>
+                <h3 class="text-4xl font-bold text-blue-700">2</h3>
+                <p>Countries</p>
+            </div>
+
+            <div>
+                <h3 class="text-4xl font-bold text-blue-700">2</h3>
+                <p>Warehouses</p>
+            </div>
+
+            <div>
+                <h3 class="text-4xl font-bold text-blue-700">8</h3>
+                <p>Carrier Partners</p>
+            </div>
+
+            <div>
+                <h3 class="text-4xl font-bold text-blue-700">€9M</h3>
+                <p>Annual Revenue</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section id="services" class="py-20">
+
+    <div class="container mx-auto px-6">
+
+        <div class="text-center mb-14">
+
+            <h2 class="text-4xl font-bold mb-4">
+                Intelligent Logistics Solutions
+            </h2>
+
+            <p class="text-gray-600 max-w-3xl mx-auto">
+                We combine logistics expertise and AI-powered systems to
+                streamline operations from warehouse shelves to customer doors.
+            </p>
+
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+            <article class="bg-white p-6 rounded-xl shadow">
+                <h3 class="font-bold text-xl mb-4">
+                    Unified Inventory
+                </h3>
+                <p>
+                    Real-time stock visibility across Los Angeles
+                    and Zaragoza warehouses.
+                </p>
+            </article>
+
+            <article class="bg-white p-6 rounded-xl shadow">
+                <h3 class="font-bold text-xl mb-4">
+                    Smart Carrier Selection
+                </h3>
+                <p>
+                    Recommend the optimal carrier
+                    using destination, weight,
+                    urgency and performance data.
+                </p>
+            </article>
+
+            <article class="bg-white p-6 rounded-xl shadow">
+                <h3 class="font-bold text-xl mb-4">
+                    Automated Returns
+                </h3>
+                <p>
+                    Accelerate approvals, inspections,
+                    and reverse logistics workflows.
+                </p>
+            </article>
+
+            <article class="bg-white p-6 rounded-xl shadow">
+                <h3 class="font-bold text-xl mb-4">
+                    AI Customer Support
+                </h3>
+                <p>
+                    Rapid automated tracking updates,
+                    return status, and customer assistance.
+                </p>
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- WHY TRACKFLOW -->
+
+<section id="about" class="bg-gray-100 py-20">
+
+    <div class="container mx-auto px-6">
+
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold">
+                Why Choose TrackFlow?
+            </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+
+            <div class="bg-white p-8 rounded-xl shadow">
+                <h3 class="font-semibold text-xl mb-3">
+                    Logistics with Real Impact
+                </h3>
+                <p>
+                    Every system we build supports parcels moving through
+                    warehouses and arriving at customers' doors.
+                </p>
+            </div>
+
+            <div class="bg-white p-8 rounded-xl shadow">
+                <h3 class="font-semibold text-xl mb-3">
+                    Global Operations
+                </h3>
+                <p>
+                    Manage logistics across the United States and Spain
+                    through unified processes and technologies.
+                </p>
+            </div>
+
+            <div class="bg-white p-8 rounded-xl shadow">
+                <h3 class="font-semibold text-xl mb-3">
+                    Data-Driven Decisions
+                </h3>
+                <p>
+                    Transform operational data into clear business insights
+                    and executive dashboards.
+                </p>
+            </div>
+
+            <div class="bg-white p-8 rounded-xl shadow">
+                <h3 class="font-semibold text-xl mb-3">
+                    AI Automation
+                </h3>
+                <p>
+                    Apply artificial intelligence to tracking,
+                    inventory, carrier optimization,
+                    customer support, and returns.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TRACKFLOW TECH -->
+
+<section class="py-20 bg-white">
+
+    <div class="container mx-auto px-6 text-center max-w-4xl">
+
+        <h2 class="text-4xl font-bold mb-6">
+            Build the Future of Logistics
+        </h2>
+
+        <p class="text-lg text-gray-600 mb-8">
+            Join TrackFlow Tech and help create intelligent systems,
+            real-time dashboards, AI agents, automation workflows,
+            and logistics platforms that power operations across two countries.
+        </p>
+
+        <a href="application.html"
+            class="inline-block bg-blue-600 text-white px-8 py-4 rounded-lg hover:bg-blue-700 font-semibold">
+            Apply Today
+        </a>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="bg-blue-700 text-white py-20">
+
+    <div class="container mx-auto px-6 text-center">
+
+        <h2 class="text-4xl font-bold mb-6">
+            Contact TrackFlow
+        </h2>
+
+        <p class="mb-3">
+            Los Angeles, United States
+        </p>
+
+        <p class="mb-3">
+            Zaragoza, Spain
+        </p>
+
+        <p class="mb-3">
+            contact@trackflow.com
+        </p>
+
+        <p>
+            www.trackflow.com
+        </p>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer class="bg-gray-900 text-white py-8">
+
+    <div class="container mx-auto px-6 text-center">
+
+        <p>
+            © 2026 TrackFlow. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

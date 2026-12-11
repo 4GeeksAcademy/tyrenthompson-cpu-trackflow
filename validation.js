@@ -1,118 +1,120 @@
 const form = document.getElementById("applicationForm");
 
+const successMessage =
+    document.getElementById("successMessage");
+
 function showError(id, message) {
-  const input = document.getElementById(id);
-  const error = document.getElementById(`${id}-error`);
-
-  if (message) {
-    input.classList.add(
-      "border-red-500",
-      "bg-red-50"
-    );
-
-    input.classList.remove(
-      "border-green-500",
-      "bg-green-50"
-    );
-
-    error.textContent = message;
-    error.classList.remove("hidden");
-  } else {
-    input.classList.remove(
-      "border-red-500",
-      "bg-red-50"
-    );
-
-    input.classList.add(
-      "border-green-500",
-      "bg-green-50"
-    );
-
-    error.classList.add("hidden");
-  }
+    document.getElementById(`${id}-error`).textContent =
+        message;
 }
 
-function validateEmail(email) {
-  const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  if (!email.trim()) {
-    return "Email is required.";
-  }
-
-  if (!pattern.test(email)) {
-    return "Please enter a valid email address.";
-  }
-
-  return null;
+function clearError(id) {
+    document.getElementById(`${id}-error`).textContent = "";
 }
 
-function validatePhone(phone) {
-  const pattern = /^[0-9\s()+-]{10,}$/;
+function validateName() {
+    const value =
+        document.getElementById("fullName").value.trim();
 
-  if (!phone.trim()) {
-    return "Phone number is required.";
-  }
+    if (value.length < 3) {
+        showError(
+            "fullName",
+            "Full name must contain at least 3 characters."
+        );
+        return false;
+    }
 
-  if (!pattern.test(phone)) {
-    return "Please enter a valid phone number.";
-  }
+    clearError("fullName");
+    return true;
+}
 
-  return null;
+function validateEmail() {
+    const value =
+        document.getElementById("email").value.trim();
+
+    const pattern =
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!pattern.test(value)) {
+        showError(
+            "email",
+            "Enter a valid email address."
+        );
+        return false;
+    }
+
+    clearError("email");
+    return true;
+}
+
+function validatePhone() {
+    const value =
+        document.getElementById("phone").value.trim();
+
+    const pattern =
+        /^[0-9+\-\s()]{7,20}$/;
+
+    if (!pattern.test(value)) {
+        showError(
+            "phone",
+            "Enter a valid phone number."
+        );
+        return false;
+    }
+
+    clearError("phone");
+    return true;
+}
+
+function validateExperience() {
+    const value =
+        Number(document.getElementById("experience").value);
+
+    if (value < 0 || value > 50) {
+
+        showError(
+            "experience",
+            "Experience must be between 0 and 50 years."
+        );
+
+        return false;
+    }
+
+    clearError("experience");
+    return true;
+}
+
+function validateMotivation() {
+    const value =
+        document.getElementById("motivation").value.trim();
+
+    if (value.length < 50) {
+        showError(
+            "motivation",
+            "Please write at least 50 characters."
+        );
+
+        return false;
+    }
+
+    clearError("motivation");
+    return true;
 }
 
 form.addEventListener("submit", (event) => {
-  event.preventDefault();
 
-  let valid = true;
+    event.preventDefault();
 
-  const firstName = document.getElementById("firstName");
-  const lastName = document.getElementById("lastName");
-  const email = document.getElementById("email");
-  const phone = document.getElementById("phone");
-  const message = document.getElementById("message");
+    const isValid =
+        validateName() &&
+        validateEmail() &&
+        validatePhone() &&
+        validateExperience() &&
+        validateMotivation();
 
-  const firstNameError =
-    firstName.value.trim() === ""
-      ? "First name is required."
-      : null;
+    if (!isValid) return;
 
-  const lastNameError =
-    lastName.value.trim() === ""
-      ? "Last name is required."
-      : null;
-
-  const emailError =
-    validateEmail(email.value);
-
-  const phoneError =
-    validatePhone(phone.value);
-
-  const messageError =
-    message.value.trim() === ""
-      ? "Message is required."
-      : null;
-
-  showError("firstName", firstNameError);
-  showError("lastName", lastNameError);
-  showError("email", emailError);
-  showError("phone", phoneError);
-  showError("message", messageError);
-
-  if (
-    firstNameError ||
-    lastNameError ||
-    emailError ||
-    phoneError ||
-    messageError
-  ) {
-    valid = false;
-  }
-
-  if (valid) {
-    document
-      .getElementById("successMessage")
-      .classList.remove("hidden");
+    successMessage.classList.remove("hidden");
 
     form.reset();
-  }
 });
